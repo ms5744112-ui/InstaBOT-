@@ -1,0 +1,56 @@
+
+// ================== CONFIG ==================
+let settings = {
+  welcome: true,
+  goodbye: true
+};
+
+// ================== WELCOME ==================
+function onUserJoin(username) {
+  if (!settings.welcome) return;
+
+  let msg = 👋 Welcome ${username} 💖\n +
+            ✨ Shihab Bhai Bot এ তোমাকে স্বাগতম!\n +
+            📌 Rules মেনে চলবে এবং active থাকো 🔥;
+
+  sendMessage(msg);
+}
+
+// ================== GOODBYE ==================
+function onUserLeave(username) {
+  if (!settings.goodbye) return;
+
+  let msg = 😔 Goodbye ${username}\n +
+            💔 Group থেকে চলে গেলে!\n +
+            🔙 আবার আসবা ইনশাআল্লাহ;
+
+  sendMessage(msg);
+}
+
+// ================== COMMAND ==================
+function handleCommand(cmd) {
+  if (cmd === ".welcome on") {
+    settings.welcome = true;
+    sendMessage("✅ Welcome system ON");
+  }
+
+  if (cmd === ".welcome off") {
+    settings.welcome = false;
+    sendMessage("❌ Welcome system OFF");
+  }
+
+  if (cmd === ".goodbye on") {
+    settings.goodbye = true;
+    sendMessage("✅ Goodbye system ON");
+  }
+
+  if (cmd === ".goodbye off") {
+    settings.goodbye = false;
+    sendMessage("❌ Goodbye system OFF");
+  }
+}
+
+// ================== SEND FUNCTION ==================
+function sendMessage(text) {
+  console.log("BOT:", text);
+}
